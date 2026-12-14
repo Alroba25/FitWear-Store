@@ -1,26 +1,304 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* ==========================================================================
+     FitWear Approved Brand Palette
+     ========================================================================== */
+  --brand-off-white: #faf9f6;
+  --brand-white: #ffffff;
+  --brand-charcoal: #222222;
+  --brand-black: #111111;
+  --brand-warm-beige: #e8e1d8;
+  --brand-gold: #b89b5e;
+
+  /* Supporting Neutral & Semantic Shades */
+  --brand-warm-beige-light: #f3efe9;
+  --brand-warm-beige-dark: #d6ccbf;
+  --brand-gold-hover: #a5894e;
+  --brand-gold-soft: #f5efe2;
+  --brand-muted: #5c5954;
+  --brand-subtle: #8c8780;
+
+  --status-success: #2e6b4e;
+  --status-success-bg: #eef6f1;
+  --status-danger: #9e3434;
+  --status-danger-bg: #fdf2f2;
+  --status-warning: #8a6b29;
+  --status-warning-bg: #fbf6ec;
+  --status-info: #2d4e6b;
+  --status-info-bg: #f1f5f9;
+
+  /* ==========================================================================
+     Semantic Design Tokens
+     ========================================================================== */
+  --background: var(--brand-off-white);
+  --surface: var(--brand-white);
+  --surface-warm: var(--brand-warm-beige);
+  --surface-subtle: var(--brand-warm-beige-light);
+  --foreground: var(--brand-charcoal);
+  --heading: var(--brand-black);
+  --muted: var(--brand-muted);
+  --subtle: var(--brand-subtle);
+  --accent: var(--brand-gold);
+  --accent-hover: var(--brand-gold-hover);
+  --accent-soft: var(--brand-gold-soft);
+  --border: var(--brand-warm-beige);
+  --border-strong: var(--brand-warm-beige-dark);
+
+  /* ==========================================================================
+     Typography Scale
+     ========================================================================== */
+  --text-display-lg: clamp(2.5rem, 4.5vw, 4rem);
+  --text-display-md: clamp(2rem, 3.2vw, 3rem);
+  --text-heading-lg: clamp(1.5rem, 2.2vw, 2rem);
+  --text-heading-md: 1.25rem;
+  --text-heading-sm: 1.0625rem;
+  --text-body-lg: 1.0625rem;
+  --text-body: 0.9375rem;
+  --text-body-sm: 0.875rem;
+  --text-caption: 0.75rem;
+
+  /* ==========================================================================
+     Spacing & Layout Tokens
+     ========================================================================== */
+  --container-narrow: 60rem;
+  --container-default: 80rem;
+  --container-wide: 90rem;
+  --section-py-sm: 3rem;
+  --section-py-md: 4.5rem;
+  --section-py-lg: 6rem;
+
+  /* ==========================================================================
+     Border Radius
+     ========================================================================== */
+  --radius-sm: 0.25rem;
+  --radius-md: 0.5rem;
+  --radius-lg: 0.75rem;
+  --radius-xl: 1rem;
+  --radius-full: 9999px;
+
+  /* ==========================================================================
+     Shadows
+     ========================================================================== */
+  --shadow-xs: 0 1px 2px rgb(17 17 17 / 0.045);
+  --shadow-sm: 0 2px 10px rgb(17 17 17 / 0.055), 0 1px 2px rgb(17 17 17 / 0.03);
+  --shadow-md: 0 10px 28px rgb(17 17 17 / 0.08), 0 2px 6px rgb(17 17 17 / 0.04);
+  --shadow-lg: 0 18px 44px rgb(17 17 17 / 0.11), 0 4px 12px rgb(17 17 17 / 0.05);
+  --shadow-modal: 0 28px 72px rgb(17 17 17 / 0.2), 0 8px 24px rgb(17 17 17 / 0.08);
+
+  /* ==========================================================================
+     Transitions & Motion Easing
+     ========================================================================== */
+  --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-standard: cubic-bezier(0.4, 0, 0.2, 1);
+  --duration-fast: 150ms;
+  --duration-base: 250ms;
+  --duration-slow: 450ms;
+  --duration-image: 600ms;
 }
 
 @theme inline {
+  /* Semantic Colors */
   --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-surface-warm: var(--surface-warm);
+  --color-surface-subtle: var(--surface-subtle);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-heading: var(--heading);
+  --color-muted: var(--muted);
+  --color-subtle: var(--subtle);
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-soft: var(--accent-soft);
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+
+  /* Brand Palette Direct Access */
+  --color-brand-off-white: var(--brand-off-white);
+  --color-brand-white: var(--brand-white);
+  --color-brand-charcoal: var(--brand-charcoal);
+  --color-brand-black: var(--brand-black);
+  --color-brand-warm-beige: var(--brand-warm-beige);
+  --color-brand-warm-beige-light: var(--brand-warm-beige-light);
+  --color-brand-warm-beige-dark: var(--brand-warm-beige-dark);
+  --color-brand-gold: var(--brand-gold);
+  --color-brand-gold-hover: var(--brand-gold-hover);
+  --color-brand-gold-soft: var(--brand-gold-soft);
+
+  /* Status Colors */
+  --color-success: var(--status-success);
+  --color-success-bg: var(--status-success-bg);
+  --color-danger: var(--status-danger);
+  --color-danger-bg: var(--status-danger-bg);
+  --color-error: var(--status-danger);
+  --color-warning: var(--status-warning);
+  --color-warning-bg: var(--status-warning-bg);
+  --color-info: var(--status-info);
+  --color-info-bg: var(--status-info-bg);
+
+  /* Typography */
+  --font-sans: var(--font-plus-jakarta-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-playfair-display), ui-serif, Georgia, serif;
+
+  /* Shadows */
+  --shadow-editorial-xs: var(--shadow-xs);
+  --shadow-editorial-sm: var(--shadow-sm);
+  --shadow-editorial-md: var(--shadow-md);
+  --shadow-editorial-lg: var(--shadow-lg);
+  --shadow-editorial-modal: var(--shadow-modal);
+
+  /* Radius */
+  --radius-editorial-sm: var(--radius-sm);
+  --radius-editorial-md: var(--radius-md);
+  --radius-editorial-lg: var(--radius-lg);
+  --radius-editorial-xl: var(--radius-xl);
+
+  /* Responsive Breakpoints (Mobile-First) */
+  --breakpoint-sm: 40rem;   /* 640px — Large mobile */
+  --breakpoint-md: 48rem;   /* 768px — Tablet */
+  --breakpoint-lg: 64rem;   /* 1024px — Desktop */
+  --breakpoint-xl: 80rem;   /* 1280px — Wide desktop */
+  --breakpoint-2xl: 96rem;  /* 1536px — Ultra-wide */
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  color-scheme: light;
+  scroll-behavior: smooth;
+}
+
+/* ==========================================================================
+   Coordinated FitWear Dark Theme Palette
+   ========================================================================== */
+html[data-theme="dark"] {
+  color-scheme: dark;
+
+  --background: #121211;
+  --surface: #1b1a18;
+  --surface-warm: #252320;
+  --surface-subtle: #211f1d;
+  --foreground: #e6e1d8;
+  --heading: #faf9f6;
+  --muted: #aba499;
+  --subtle: #7f7970;
+  --accent: #c4a668;
+  --accent-hover: #d4b679;
+  --accent-soft: #2a2419;
+  --border: #2d2a26;
+  --border-strong: #413d37;
+
+  --brand-off-white: #121211;
+  --brand-white: #faf9f6;
+  --brand-charcoal: #d6d0c6;
+  --brand-black: #faf9f6;
+  --brand-warm-beige: #2d2a26;
+  --brand-warm-beige-light: #211f1d;
+  --brand-warm-beige-dark: #413d37;
+  --brand-gold: #c4a668;
+  --brand-gold-hover: #d4b679;
+  --brand-gold-soft: #2a2419;
+
+  --status-success: #5cb98a;
+  --status-success-bg: #162920;
+  --status-danger: #e06c6c;
+  --status-danger-bg: #2c1717;
+  --status-warning: #d4b05e;
+  --status-warning-bg: #292214;
+  --status-info: #78a8d4;
+  --status-info-bg: #162330;
+
+  --shadow-xs: 0 1px 2px rgb(0 0 0 / 0.35);
+  --shadow-sm: 0 2px 10px rgb(0 0 0 / 0.42);
+  --shadow-md: 0 10px 28px rgb(0 0 0 / 0.5);
+  --shadow-lg: 0 18px 44px rgb(0 0 0 / 0.58);
+  --shadow-modal: 0 28px 72px rgb(0 0 0 / 0.72);
+}
+
+html[data-theme="dark"] .bg-brand-black {
+  background-color: #c4a668;
+  color: #111111;
+}
+
+html[data-theme="dark"] .bg-brand-black.text-brand-white,
+html[data-theme="dark"] .bg-brand-black .text-brand-white {
+  color: #111111;
+}
+
+html[data-theme="dark"] footer.bg-brand-black {
+  background-color: #0c0c0b;
+  color: #e6e1d8;
+}
+
+html[dir="rtl"] body {
+  font-family: "Segoe UI", "Noto Sans Arabic", "Tahoma", var(--font-plus-jakarta-sans), ui-sans-serif, system-ui, sans-serif;
+}
+
+html[dir="rtl"] .font-display {
+  font-family: "Segoe UI", "Noto Sans Arabic", "Tahoma", var(--font-playfair-display), ui-serif, Georgia, serif;
 }
 
 body {
-  background: var(--background);
+  background-color: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans);
+  font-size: var(--text-body);
+  line-height: 1.6;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+::selection {
+  background-color: var(--brand-warm-beige);
+  color: var(--brand-black);
+}
+
+/* Editorial Utility Transitions */
+.transition-editorial {
+  transition-property: color, background-color, border-color, opacity, transform, box-shadow;
+  transition-duration: var(--duration-base);
+  transition-timing-function: var(--ease-editorial);
+}
+
+.transition-image {
+  transition-property: transform, opacity;
+  transition-duration: var(--duration-image);
+  transition-timing-function: var(--ease-editorial);
+}
+
+/* Shimmer for Skeleton Loading */
+@keyframes fitwear-shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.skeleton-shimmer {
+  background: linear-gradient(
+    90deg,
+    var(--brand-warm-beige-light) 25%,
+    var(--brand-warm-beige) 50%,
+    var(--brand-warm-beige-light) 75%
+  );
+  background-size: 200% 100%;
+  animation: fitwear-shimmer 1.6s ease-in-out infinite;
+}
+
+/* Respect User Reduced Motion Preferences */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .transition-editorial,
+  .transition-image {
+    transition-duration: 0.01ms !important;
+  }
+
+  .skeleton-shimmer {
+    animation: none;
+    background: var(--brand-warm-beige-light);
+  }
 }
