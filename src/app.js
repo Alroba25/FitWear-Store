@@ -3,6 +3,7 @@ const helmet = require('helmet');
 const cors = require('cors');
 const cookieParser = require('cookie-parser');
 const morgan = require('morgan');
+const { getCorsOptions } = require('./config/cors');
 const authRoutes = require('./modules/auth/auth.routes');
 const categoryRoutes = require('./modules/categories/category.routes');
 const productRoutes = require('./modules/products/product.routes');
@@ -15,16 +16,14 @@ const notificationRoutes = require('./modules/notifications/notification.routes'
 
 const app = express();
 
+// Trust Render / reverse proxy TLS termination headers
+app.set('trust proxy', 1);
+
 // Security headers
 app.use(helmet());
 
-// CORS configuration
-app.use(
-  cors({
-    origin: process.env.CLIENT_URL,
-    credentials: true,
-  })
-);
+// CORS configuration (supports credentials without wildcards and handles OPTIONS preflight)
+app.use(cors(getCorsOptions()));
 
 // Body parsers and cookie parser
 app.use(express.json());

@@ -1,6 +1,7 @@
 const { Server } = require('socket.io');
 const jwt = require('jsonwebtoken');
 const User = require('../modules/users/user.model');
+const { getCorsOptions } = require('./cors');
 const {
   ADMINS_ROOM,
   getUserRoom,
@@ -88,15 +89,13 @@ async function authenticateSocketHandshake(socket, next) {
 }
 
 function initSocketServer(httpServer, options = {}) {
-  const defaultOrigin =
-    process.env.NODE_ENV === 'production' ? false : 'http://localhost:3000';
-  const corsOrigin = options.corsOrigin ?? process.env.CLIENT_URL ?? defaultOrigin;
+  const corsConfig =
+    options.corsOrigin === false
+      ? { origin: false, credentials: true }
+      : getCorsOptions(options.corsOrigin);
 
   const io = new Server(httpServer, {
-    cors: {
-      origin: corsOrigin,
-      credentials: true,
-    },
+    cors: corsConfig,
     transports: ['websocket', 'polling'],
   });
 
