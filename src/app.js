@@ -1,4 +1,5 @@
 const express = require('express');
+const compression = require('compression');
 const helmet = require('helmet');
 const cors = require('cors');
 const cookieParser = require('cookie-parser');
@@ -22,8 +23,28 @@ app.set('trust proxy', 1);
 // Security headers
 app.use(helmet());
 
+// HTTP response compression (gzip/deflate for JSON payloads >= 1 KB)
+app.use(compression({ threshold: 1024 }));
+
 // CORS configuration (supports credentials without wildcards and handles OPTIONS preflight)
 app.use(cors(getCorsOptions()));
+
+// Cache-Control policy: short public caching for read-only storefront endpoints, no-store for private routes
+const PUBLIC_CACHEABLE_PREFIXES = ['/categories', '/products', '/shipping', '/settings/public'];
+app.use((req, res, next) => {
+  if (
+    req.method === 'GET' &&
+    req.query.includeInactive !== 'true' &&
+    PUBLIC_CACHEABLE_PREFIXES.some(
+      (prefix) => req.path === prefix || req.path.startsWith(`${prefix}/`)
+    )
+  ) {
+    res.set('Cache-Control', 'public, max-age=30, stale-while-revalidate=60');
+  } else {
+    res.set('Cache-Control', 'private, no-store');
+  }
+  return next();
+});
 
 // Body parsers and cookie parser
 app.use(express.json());

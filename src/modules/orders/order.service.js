@@ -215,7 +215,7 @@ const getMyOrders = async (userId, { page = 1, limit = 10, status } = {}) => {
 
   const skip = (page - 1) * limit;
   const [orders, total] = await Promise.all([
-    Order.find(filter).sort({ createdAt: -1 }).skip(skip).limit(limit),
+    Order.find(filter).sort({ createdAt: -1 }).skip(skip).limit(limit).lean(),
     Order.countDocuments(filter),
   ]);
 
@@ -242,7 +242,8 @@ const getAllOrders = async ({ page = 1, limit = 20, status } = {}) => {
       .populate('user', 'name email phone')
       .sort({ createdAt: -1 })
       .skip(skip)
-      .limit(limit),
+      .limit(limit)
+      .lean(),
     Order.countDocuments(filter),
   ]);
 

@@ -46,7 +46,7 @@ const createShippingZone = async (payload) => {
 
 const getShippingZones = async ({ includeInactive = false } = {}) => {
   const filter = includeInactive ? {} : { isActive: true };
-  return ShippingZone.find(filter).sort({ governorate: 1 });
+  return ShippingZone.find(filter).sort({ governorate: 1 }).lean();
 };
 
 const getShippingZoneById = async (id, { includeInactive = false } = {}) => {
@@ -57,7 +57,7 @@ const getShippingZoneById = async (id, { includeInactive = false } = {}) => {
     filter.isActive = true;
   }
 
-  const zone = await ShippingZone.findOne(filter);
+  const zone = await ShippingZone.findOne(filter).lean();
   if (!zone) {
     throw createAppError('Shipping zone not found', 404);
   }

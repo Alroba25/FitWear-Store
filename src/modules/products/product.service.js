@@ -435,8 +435,40 @@ const getProducts = async ({
     filter.variants = { $elemMatch: variantMatch };
   }
 
-  const rawProducts = await Product.find(filter).populate('category', 'name slug');
   const now = new Date();
+  const canPaginateInDb =
+    minPrice === undefined &&
+    maxPrice === undefined &&
+    (sort === 'newest' || sort === 'oldest');
+
+  if (canPaginateInDb) {
+    const sortDirection = sort === 'oldest' ? 1 : -1;
+    const skip = (page - 1) * limit;
+
+    const [rawProducts, total] = await Promise.all([
+      Product.find(filter)
+        .sort({ createdAt: sortDirection })
+        .skip(skip)
+        .limit(limit)
+        .populate('category', 'name slug')
+        .lean(),
+      Product.countDocuments(filter),
+    ]);
+
+    return {
+      products: rawProducts.map((doc) => formatProductWithPricing(doc, now)),
+      pagination: {
+        total,
+        page,
+        limit,
+        totalPages: Math.ceil(total / limit),
+      },
+    };
+  }
+
+  const rawProducts = await Product.find(filter)
+    .populate('category', 'name slug')
+    .lean();
 
   let formattedProducts = rawProducts.map((doc) => formatProductWithPricing(doc, now));
 
@@ -502,7 +534,9 @@ const getProductById = async (id, { includeInactive = false } = {}) => {
     filter.isActive = true;
   }
 
-  const product = await Product.findOne(filter).populate('category', 'name slug');
+  const product = await Product.findOne(filter)
+    .populate('category', 'name slug')
+    .lean();
   if (!product) {
     throw createAppError('Product not found', 404);
   }

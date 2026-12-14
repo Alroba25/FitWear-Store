@@ -2,6 +2,15 @@ const mongoose = require('mongoose');
 const Category = require('./category.model');
 const Product = require('../products/product.model');
 
+const CATEGORY_CACHE_TTL_MS = 30 * 1000;
+let cachedPublicCategories = null;
+let cachedPublicCategoriesExpiresAt = 0;
+
+const invalidateCategoryCache = () => {
+  cachedPublicCategories = null;
+  cachedPublicCategoriesExpiresAt = 0;
+};
+
 const createAppError = (message, statusCode) => {
   const error = new Error(message);
   error.statusCode = statusCode;
@@ -109,6 +118,7 @@ const createCategory = async (payload) => {
     });
 
     await category.populate('parentCategory', 'name slug');
+    invalidateCategoryCache();
     return category;
   } catch (error) {
     if (error.code === 11000) {
@@ -119,6 +129,17 @@ const createCategory = async (payload) => {
 };
 
 const getCategories = async ({ parentCategory, includeInactive = false } = {}) => {
+  const isDefaultPublicList =
+    !includeInactive && parentCategory === undefined;
+
+  if (
+    isDefaultPublicList &&
+    cachedPublicCategories &&
+    Date.now() < cachedPublicCategoriesExpiresAt
+  ) {
+    return cachedPublicCategories;
+  }
+
   const filter = {};
 
   if (!includeInactive) {
@@ -134,7 +155,13 @@ const getCategories = async ({ parentCategory, includeInactive = false } = {}) =
 
   const categories = await Category.find(filter)
     .sort({ sortOrder: 1, name: 1 })
-    .populate('parentCategory', 'name slug');
+    .populate('parentCategory', 'name slug')
+    .lean();
+
+  if (isDefaultPublicList) {
+    cachedPublicCategories = categories;
+    cachedPublicCategoriesExpiresAt = Date.now() + CATEGORY_CACHE_TTL_MS;
+  }
 
   return categories;
 };
@@ -147,10 +174,9 @@ const getCategoryById = async (id, { includeInactive = false } = {}) => {
     filter.isActive = true;
   }
 
-  const category = await Category.findOne(filter).populate(
-    'parentCategory',
-    'name slug'
-  );
+  const category = await Category.findOne(filter)
+    .populate('parentCategory', 'name slug')
+    .lean();
 
   if (!category) {
     throw createAppError('Category not found', 404);
@@ -213,6 +239,7 @@ const updateCategory = async (id, payload) => {
   try {
     await category.save();
     await category.populate('parentCategory', 'name slug');
+    invalidateCategoryCache();
     return category;
   } catch (error) {
     if (error.code === 11000) {
@@ -247,6 +274,7 @@ const deleteCategory = async (id) => {
   }
 
   await category.deleteOne();
+  invalidateCategoryCache();
 
   return {
     id: category._id,
