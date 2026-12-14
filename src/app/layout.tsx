@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Playfair_Display, Plus_Jakarta_Sans } from "next/font/google";
 import { SiteShell } from "@/components/layout";
+import { API_BASE_URL } from "@/constants/api";
 import { AppProviders } from "@/providers";
 import "./globals.css";
 
@@ -64,6 +65,14 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={`${plusJakartaSans.variable} ${playfairDisplay.variable} h-full antialiased`}
     >
       <head>
+        <link rel="preconnect" href={API_BASE_URL} crossOrigin="anonymous" />
+        <link rel="dns-prefetch" href={API_BASE_URL} />
+        <link
+          rel="preconnect"
+          href="https://res.cloudinary.com"
+          crossOrigin="anonymous"
+        />
+        <link rel="dns-prefetch" href="https://res.cloudinary.com" />
         <script
           dangerouslySetInnerHTML={{ __html: INITIAL_SETTINGS_SCRIPT }}
         />

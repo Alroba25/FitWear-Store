@@ -54,12 +54,28 @@ const productDetailCache = new Map<
   { data: AdaptedProduct; expiresAt: number }
 >();
 const inFlightProductById = new Map<string, Promise<AdaptedProduct>>();
+const productListCache = new Map<
+  string,
+  { data: PublicProductsResult; expiresAt: number }
+>();
+const inFlightProductList = new Map<string, Promise<PublicProductsResult>>();
 const DETAIL_TTL_MS = 60_000;
+const LIST_TTL_MS = 45_000;
+const MAX_LIST_CACHE_ENTRIES = 50;
 
 export function clearProductCache(): void {
   slugToIdCache.clear();
   productDetailCache.clear();
   inFlightProductById.clear();
+  productListCache.clear();
+  inFlightProductList.clear();
+}
+
+function buildListCacheKey(params: QueryParams): string {
+  const entries = Object.entries(params)
+    .filter(([, v]) => v !== undefined && v !== null)
+    .sort(([a], [b]) => a.localeCompare(b));
+  return JSON.stringify(entries);
 }
 
 export function rememberProductSlug(slug: string, id: string): void {
@@ -121,31 +137,78 @@ export async function getPublicProducts(
 ): Promise<PublicProductsResult> {
   const { signal, ...rest } = query;
   const params = buildPublicProductsQueryParams(rest);
+  const cacheKey = buildListCacheKey(params);
 
-  const response = await apiClient.get<BackendApiResponse<ProductsListData>>(
-    API_ENDPOINTS.products.list,
-    { params, signal },
-  );
-
-  const rawProducts = response.data?.products ?? [];
-  const products = rawProducts.map(adaptBackendProduct);
-
-  for (const product of products) {
-    rememberProductSlug(product.slug, product.backendId);
+  const cached = productListCache.get(cacheKey);
+  if (cached && Date.now() < cached.expiresAt) {
+    return cached.data;
   }
 
-  const pagination: BackendPagination = response.pagination ?? {
-    total: products.length,
-    page: rest.page ?? 1,
-    limit: rest.limit ?? 12,
-    totalPages: Math.max(1, Math.ceil(products.length / (rest.limit ?? 12))),
-  };
+  if (!signal) {
+    const existing = inFlightProductList.get(cacheKey);
+    if (existing) {
+      return existing;
+    }
+  }
 
-  return {
-    products,
-    pagination,
-    count: response.count ?? products.length,
-  };
+  const request = apiClient
+    .get<BackendApiResponse<ProductsListData>>(API_ENDPOINTS.products.list, {
+      params,
+      signal,
+    })
+    .then((response) => {
+      const rawProducts = response.data?.products ?? [];
+      const products = rawProducts.map(adaptBackendProduct);
+      const detailExpiresAt = Date.now() + LIST_TTL_MS;
+
+      for (const product of products) {
+        rememberProductSlug(product.slug, product.backendId);
+        // Warm detail cache so clicking a product card opens immediately
+        if (!productDetailCache.has(product.backendId)) {
+          productDetailCache.set(product.backendId, {
+            data: product,
+            expiresAt: detailExpiresAt,
+          });
+        }
+      }
+
+      const pagination: BackendPagination = response.pagination ?? {
+        total: products.length,
+        page: rest.page ?? 1,
+        limit: rest.limit ?? 12,
+        totalPages: Math.max(1, Math.ceil(products.length / (rest.limit ?? 12))),
+      };
+
+      const result: PublicProductsResult = {
+        products,
+        pagination,
+        count: response.count ?? products.length,
+      };
+
+      if (productListCache.size >= MAX_LIST_CACHE_ENTRIES) {
+        const oldestKey = productListCache.keys().next().value;
+        if (oldestKey !== undefined) {
+          productListCache.delete(oldestKey);
+        }
+      }
+      productListCache.set(cacheKey, {
+        data: result,
+        expiresAt: Date.now() + LIST_TTL_MS,
+      });
+
+      return result;
+    })
+    .finally(() => {
+      if (!signal) {
+        inFlightProductList.delete(cacheKey);
+      }
+    });
+
+  if (!signal) {
+    inFlightProductList.set(cacheKey, request);
+  }
+
+  return request;
 }
 
 /**
