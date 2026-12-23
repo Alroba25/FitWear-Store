@@ -82,7 +82,7 @@ export const EN_DICTIONARY = {
     "Thoughtfully selected fabrics and refined tailoring built for lasting wear.",
   "home.why.secureTitle": "Secure Shopping",
   "home.why.secureDesc":
-    "Protected HttpOnly cookie sessions and transparent order verification.",
+    "Encrypted shopping sessions and verified order confirmation.",
   "home.why.returnsTitle": "Order Flexibility",
   "home.why.returnsDesc":
     "Cancel pending orders directly from your account before fulfillment.",
@@ -292,7 +292,7 @@ export const EN_DICTIONARY = {
     "Receive seasonal lookbooks and private launch invitations.",
   "footer.newsletterPlaceholder": "Enter your email address",
   "footer.subscribe": "Subscribe",
-  "footer.subscribed": "Thank you — {email} has been noted locally.",
+  "footer.subscribed": "Thank you — {email} has been added to our style list.",
   "footer.brandDescription":
     "Modern, curated fashion for Men, Women, and Kids across clothing, shoes, bags, and accessories.",
   "footer.rights": "© {year} FitWear – Fashion Store. All rights reserved.",
@@ -334,7 +334,7 @@ export const EN_DICTIONARY = {
   "admin.searchPlaceholder": "Search orders, products...",
   "admin.storeOverview": "Store Overview",
   "admin.storeOverviewDesc":
-    "Live operational metrics calculated from verified Backend Orders, Products, and Categories.",
+    "Real-time store performance across orders, catalog inventory, and collections.",
   "admin.refreshData": "Refresh Data",
   "admin.addProduct": "+ Add Product",
   "admin.kpi.confirmedRevenue": "Confirmed Revenue",
@@ -356,29 +356,29 @@ export const EN_DICTIONARY = {
   // Admin Settings Page
   "settings.title": "Admin Settings",
   "settings.description":
-    "Manage MongoDB-persisted global store defaults, Cloudinary brand logo, and your personal browser overrides.",
-  "settings.localScopeBadge": "MongoDB + Cloudinary",
+    "Manage your FitWear storefront defaults, brand logo, and personal display preferences.",
+  "settings.localScopeBadge": "Storewide",
   "settings.localScopeNotice":
-    "Global store defaults and logo are persisted in MongoDB & Cloudinary for all visitors. Personal language/theme overrides apply only to this browser.",
+    "Store defaults and brand logo apply across FitWear for all shoppers. Personal language and theme choices apply to your current session.",
   "settings.tab.branding": "Brand Identity",
   "settings.tab.language": "Language & Region",
   "settings.tab.theme": "Theme Appearance",
   "settings.tab.notifications": "Notifications",
   "settings.logo.title": "Website Logo",
   "settings.logo.subtitle":
-    "Upload a PNG, WebP, JPEG, or SVG logo (max 2 MB, 40–1600px). Stored on Cloudinary and applied globally for all visitors.",
+    "Upload a PNG, WebP, JPEG, or SVG brand mark (max 2 MB, 40–1600px). Applied across the storefront and admin dashboard.",
   "settings.logo.currentLight": "On Light Surface",
   "settings.logo.currentDark": "On Dark Surface",
   "settings.logo.upload": "Choose Logo File",
   "settings.logo.apply": "Save Global Logo",
   "settings.logo.cancelPreview": "Cancel Preview",
   "settings.logo.restoreDefault": "Restore Default Logo",
-  "settings.logo.customActive": "Global Cloudinary Logo Active",
+  "settings.logo.customActive": "Custom Brand Logo Active",
   "settings.logo.defaultActive": "Official FitWear Logo",
   "settings.language.title": "Store Default Language (Global)",
   "settings.language.subtitle":
-    "Persisted in MongoDB. New visitors automatically receive this language until they choose a personal preference.",
-  "settings.language.personalTitle": "Your Personal Browser Language Override",
+    "Sets the default storefront language for new FitWear visitors until they choose a personal preference.",
+  "settings.language.personalTitle": "Your Personal Display Language",
   "settings.language.useDefault": "Use Store Default",
   "settings.language.english": "English",
   "settings.language.englishDesc": "Left-to-Right (LTR) layout",
@@ -386,8 +386,8 @@ export const EN_DICTIONARY = {
   "settings.language.arabicDesc": "Right-to-Left (RTL) layout",
   "settings.theme.title": "Store Default Theme (Global)",
   "settings.theme.subtitle":
-    "Persisted in MongoDB for new visitors. Individual visitors can override their theme locally in their browser.",
-  "settings.theme.personalTitle": "Your Personal Browser Theme Override",
+    "Sets the default visual appearance for new FitWear visitors. Shoppers can switch themes anytime.",
+  "settings.theme.personalTitle": "Your Personal Display Theme",
   "settings.theme.light": "Light Mode",
   "settings.theme.lightDesc": "Signature Off-White, Warm Beige & Gold",
   "settings.theme.dark": "Dark Mode",
@@ -396,9 +396,9 @@ export const EN_DICTIONARY = {
   "settings.theme.systemDesc": "Matches your device appearance automatically",
   "settings.notifications.title": "UI Notification Preferences",
   "settings.notifications.subtitle":
-    "Control in-app Toast feedback categories. Critical validation and server error alerts are always displayed.",
+    "Control in-app notification categories. Essential order and security alerts are always displayed.",
   "settings.notifications.backendNote":
-    "These preferences are persisted in MongoDB and control in-app Toast categories. Email, SMS, and web-push delivery require external providers not yet configured.",
+    "Controls which storefront and admin alert categories appear in-app.",
   "settings.notifications.orders": "Order Activity Feedback",
   "settings.notifications.ordersDesc":
     "Confirmations when orders are placed, cancelled, or updated.",
@@ -479,7 +479,7 @@ export const EN_DICTIONARY = {
     "Please review the highlighted fields before continuing.",
   "toast.contactUnavailableTitle": "Submission Unavailable",
   "toast.contactUnavailableMsg":
-    "Online message submission is not yet connected to a support backend. No message was sent.",
+    "Direct online messaging is temporarily unavailable. Please review our Help & FAQ or check back shortly.",
   "toast.productDeletedTitle": "Product Deleted",
   "toast.productDeletedMsg": "Deleted product \"{name}\".",
   "toast.productSavedTitle": "Product Saved",
@@ -526,7 +526,7 @@ export const EN_DICTIONARY = {
   "support.shipping.step4Title": "Delivered",
   "support.shipping.step4Desc":
     "Track each status milestone directly in My Account → My Orders.",
-  "support.shipping.liveBadge": "Live API",
+  "support.shipping.liveBadge": "Egypt Delivery",
   "support.shipping.noZonesTitle": "No Active Shipping Zones Available",
   "support.shipping.noZonesDesc":
     "There are currently no active delivery governorates configured in the store. Please check back shortly.",
@@ -554,7 +554,7 @@ export const EN_DICTIONARY = {
   "support.returns.pendingHeading":
     "Official Post-Delivery Returns & Exchanges Policy Under Review",
   "support.returns.pendingNotice":
-    "FitWear's formal legal and operational terms for returning or exchanging delivered items have not yet been finalized in this release. The sections below outline the policy structure awaiting approved business terms—no unapproved return guarantees are made.",
+    "Seasonal return and exchange guidelines are being updated. Orders in Pending status can be cancelled anytime directly from My Orders.",
   "support.returns.structureTitle": "Post-Delivery Policy Structure",
   "support.returns.pendingReview": "Pending Review",
   "support.returns.card1Title": "Return Eligibility Window",
@@ -615,11 +615,11 @@ export const EN_DICTIONARY = {
     "Yes. Creating an account registers your profile (name, email, phone number, and password). After registration succeeds, sign in on the Login page to start your authenticated session.",
   "support.faq.q.session-security": "How is my account session kept secure?",
   "support.faq.a.session-security":
-    "Your session is managed using secure HttpOnly cookies issued by the server. Authentication tokens are never stored in browser localStorage.",
+    "Your FitWear account is protected with encrypted session security for safe browsing and checkout.",
   "support.faq.q.returns-policy-status":
     "What is the policy for returning or exchanging a delivered order?",
   "support.faq.a.returns-policy-status":
-    "Official post-delivery return and exchange terms are currently pending final business approval. Please check the Returns & Exchanges page for the latest published policy status. For Pending orders not yet approved, you can cancel directly from My Orders.",
+    "For orders still in Pending status, you can cancel directly from My Orders. Please visit our Returns & Exchanges page for the latest seasonal return guidance.",
   "support.faq.q.sizing-measurements":
     "Where can I find garment and shoe measurements?",
   "support.faq.a.sizing-measurements":
@@ -627,7 +627,7 @@ export const EN_DICTIONARY = {
 
   // Account Addresses
   "account.addresses.desc":
-    "Manage your saved Egyptian delivery addresses in this browser for quicker entry.",
+    "Manage your saved Egyptian delivery addresses for faster checkout.",
   "account.addresses.addNew": "+ Add Address",
   "account.addresses.emptyTitle": "No saved addresses yet",
   "account.addresses.emptyDesc":
@@ -729,7 +729,7 @@ export const EN_DICTIONARY = {
 
   // Wishlist (Phase 14.6)
   "wishlist.syncedAccount": "Synced to Account",
-  "wishlist.savedLocally": "Saved in Browser",
+  "wishlist.savedLocally": "Saved Items",
   "wishlist.clearAction": "Clear Wishlist",
   "wishlist.addedToast": "Saved to your wishlist.",
   "wishlist.removedToast": "Removed from your wishlist.",
@@ -940,8 +940,7 @@ export const AR_DICTIONARY: Record<TranslationKey, string> = {
   "home.why.qualityTitle": "جودة عالية",
   "home.why.qualityDesc": "خامات مختارة بعناية وتفصيل دقيق يدوم طويلاً.",
   "home.why.secureTitle": "تسوق آمن",
-  "home.why.secureDesc":
-    "جلسات محمية بملفات تعريف ارتباط HttpOnly وتحقق شفاف من الطلبات.",
+  "home.why.secureDesc": "جلسات تسوق مشفرة وتأكيد آمن وموثوق للطلبات.",
   "home.why.returnsTitle": "مرونة في الطلبات",
   "home.why.returnsDesc":
     "يمكنك إلغاء الطلبات قيد الانتظار مباشرة من حسابك قبل التجهيز.",
@@ -1150,7 +1149,7 @@ export const AR_DICTIONARY: Record<TranslationKey, string> = {
     "احصل على أحدث الإطلالات الموسمية ودعوات الإطلاق الخاصة.",
   "footer.newsletterPlaceholder": "أدخل بريدك الإلكتروني",
   "footer.subscribe": "اشتراك",
-  "footer.subscribed": "شكراً لك — تم تسجيل {email} محلياً.",
+  "footer.subscribed": "شكراً لك — تم تسجيل {email} في قائمة FitWear البريدية.",
   "footer.brandDescription":
     "أزياء عصرية مختارة للرجال والنساء والأطفال تشمل الملابس والأحذية والحقائب والإكسسوارات.",
   "footer.rights": "© {year} FitWear – Fashion Store. جميع الحقوق محفوظة.",
@@ -1214,29 +1213,29 @@ export const AR_DICTIONARY: Record<TranslationKey, string> = {
   // Admin Settings Page
   "settings.title": "إعدادات الإدارة",
   "settings.description":
-    "إدارة الإعدادات الافتراضية للمتجر في MongoDB وشعار الموقع على Cloudinary وتفضيلات متصفحك الشخصية.",
-  "settings.localScopeBadge": "MongoDB + Cloudinary",
+    "إدارة الإعدادات الافتراضية لمتجر FitWear وشعار العلامة التجارية وتفضيلات العرض الشخصية.",
+  "settings.localScopeBadge": "على مستوى المتجر",
   "settings.localScopeNotice":
-    "يتم حفظ الإعدادات الافتراضية والشعار عالمياً في MongoDB و Cloudinary لجميع الزوار، بينما تُطبق تفضيلات اللغة والمظهر الشخصية على هذا المتصفح فقط.",
+    "تُطبق الإعدادات الافتراضية وشعار العلامة التجارية على جميع زوار FitWear، بينما تنطبق تفضيلات اللغة والمظهر الشخصية على جلستك الحالية فقط.",
   "settings.tab.branding": "الهوية والشعار",
   "settings.tab.language": "اللغة والمنطقة",
   "settings.tab.theme": "المظهر والألوان",
   "settings.tab.notifications": "الإشعارات",
   "settings.logo.title": "شعار الموقع",
   "settings.logo.subtitle":
-    "ارفع شعاراً بصيغة PNG أو WebP أو JPEG أو SVG (بحد أقصى 2 ميجابايت، 40–1600 بكسل) ليُحفظ على Cloudinary ويظهر لجميع الزوار.",
+    "ارفع شعار العلامة التجارية بصيغة PNG أو WebP أو JPEG أو SVG (بحد أقصى 2 ميجابايت، 40–1600 بكسل) ليظهر في المتجر ولوحة الإدارة.",
   "settings.logo.currentLight": "على خلفية فاتحة",
   "settings.logo.currentDark": "على خلفية داكنة",
   "settings.logo.upload": "اختيار ملف الشعار",
   "settings.logo.apply": "حفظ الشعار العالمي",
   "settings.logo.cancelPreview": "إلغاء المعاينة",
   "settings.logo.restoreDefault": "استعادة الشعار الافتراضي",
-  "settings.logo.customActive": "الشعار العالمي على Cloudinary مفعل",
+  "settings.logo.customActive": "الشعار المخصص مفعل",
   "settings.logo.defaultActive": "شعار فيت وير الرسمي",
   "settings.language.title": "اللغة الافتراضية للمتجر (عام)",
   "settings.language.subtitle":
-    "محفوظة في MongoDB. يحصل الزوار الجدد تلقائياً على هذه اللغة حتى يختاروا لغتهم المفضلة.",
-  "settings.language.personalTitle": "تفضيل اللغة الشخصي في هذا المتصفح",
+    "تحدد اللغة الافتراضية لزوار FitWear الجدد حتى يختاروا لغتهم المفضلة.",
+  "settings.language.personalTitle": "تفضيل اللغة الشخصي",
   "settings.language.useDefault": "استخدام افتراضي المتجر",
   "settings.language.english": "English (الإنجليزية)",
   "settings.language.englishDesc": "اتجاه من اليسار إلى اليمين (LTR)",
@@ -1244,8 +1243,8 @@ export const AR_DICTIONARY: Record<TranslationKey, string> = {
   "settings.language.arabicDesc": "اتجاه من اليمين إلى اليسار (RTL)",
   "settings.theme.title": "المظهر الافتراضي للمتجر (عام)",
   "settings.theme.subtitle":
-    "محفوظ في MongoDB للزوار الجدد، مع إمكانية تغيير المظهر شخصياً لكل زائر في متصفحه.",
-  "settings.theme.personalTitle": "تفضيل المظهر الشخصي في هذا المتصفح",
+    "تحدد المظهر الافتراضي لزوار FitWear الجدد مع إمكانية التبديل الشخصي في أي وقت.",
+  "settings.theme.personalTitle": "تفضيل المظهر الشخصي",
   "settings.theme.light": "الوضع الفاتح",
   "settings.theme.lightDesc": "أبيض دافئ وبيج ولمسة ذهبية",
   "settings.theme.dark": "الوضع الداكن",
@@ -1254,9 +1253,9 @@ export const AR_DICTIONARY: Record<TranslationKey, string> = {
   "settings.theme.systemDesc": "يتطابق تلقائياً مع مظهر جهازك",
   "settings.notifications.title": "تفضيلات إشعارات الواجهة",
   "settings.notifications.subtitle":
-    "تحكم في فئات التنبيهات المنبثقة داخل التطبيق. يتم دائماً عرض أخطاء التحقق والخادم الحرجة.",
+    "تحكم في فئات التنبيهات داخل المتجر. يتم دائماً عرض تنبيهات الطلبات والأمان الأساسية.",
   "settings.notifications.backendNote":
-    "هذه التفضيلات محفوظة في MongoDB وتتحكم في تنبيهات الواجهة. إشعارات البريد والرسائل والدفع تتطلب مزودين خارجيين غير مهيئين حالياً.",
+    "تتحكم هذه التفضيلات في فئات التنبيهات التي تظهر داخل المتجر ولوحة الإدارة.",
   "settings.notifications.orders": "تنبيهات نشاط الطلبات",
   "settings.notifications.ordersDesc":
     "تأكيدات عند إنشاء الطلبات أو إلغائها أو تحديث حالتها.",
@@ -1453,7 +1452,7 @@ export const AR_DICTIONARY: Record<TranslationKey, string> = {
   "support.faq.q.guest-cart":
     "هل يمكنني التصفح وإضافة القطع إلى الحقيبة بدون حساب؟",
   "support.faq.a.guest-cart":
-    "نعم، يمكنك تصفح الكتالوج وإضافة المنتجات إلى حقيبة التسوق المحلية كزائر. وعند تسجيل الدخول تُدمج قطع حقيبة الزائر تلقائياً مع حقيبة حسابك وفقاً للمخزون المتاح.",
+    "نعم، يمكنك تصفح الكتالوج وإضافة المنتجات إلى حقيبة التسوق كزائر. وعند تسجيل الدخول تُدمج قطع الحقيبة تلقائياً مع حسابك وفقاً للمخزون المتاح.",
   "support.faq.q.variant-pricing":
     "لماذا قد يختلف السعر أو التوفر بين المقاسات أو الألوان؟",
   "support.faq.a.variant-pricing":
@@ -1464,7 +1463,7 @@ export const AR_DICTIONARY: Record<TranslationKey, string> = {
     "نعم، إنشاء الحساب يسجل بياناتك (الاسم والبريد والهاتف وكلمة المرور). بعد نجاح التسجيل سجل دخولك عبر صفحة تسجيل الدخول لبدء جلستك.",
   "support.faq.q.session-security": "كيف تتم حماية جلسة حسابي؟",
   "support.faq.a.session-security":
-    "تُدار الجلسة عبر ملفات تعريف ارتباط HttpOnly آمنة يصدرها الخادم، ولا يتم تخزين رموز المصادقة أبداً في localStorage بالمتصفح.",
+    "حسابك على FitWear محمي بجلسات مشفرة وآمنة لضمان خصوصية التصفح وإتمام الطلبات.",
   "support.faq.q.returns-policy-status":
     "ما هي سياسة استرجاع أو استبدال الطلب بعد التوصيل؟",
   "support.faq.a.returns-policy-status":
@@ -1475,7 +1474,7 @@ export const AR_DICTIONARY: Record<TranslationKey, string> = {
 
   // Account Addresses
   "account.addresses.desc":
-    "أدر عناوين التوصيل المصرية المحفوظة في هذا المتصفح لتسريع إتمام الطلب.",
+    "أدر عناوين التوصيل المصرية المحفوظة لتسريع إتمام الطلب.",
   "account.addresses.addNew": "+ إضافة عنوان",
   "account.addresses.emptyTitle": "لا توجد عناوين محفوظة بعد",
   "account.addresses.emptyDesc":
@@ -1575,7 +1574,7 @@ export const AR_DICTIONARY: Record<TranslationKey, string> = {
 
   // Wishlist (Phase 14.6)
   "wishlist.syncedAccount": "متزامن مع حسابك",
-  "wishlist.savedLocally": "محفوظ في المتصفح",
+  "wishlist.savedLocally": "القطع المحفوظة",
   "wishlist.clearAction": "إفراغ المفضلة",
   "wishlist.addedToast": "تم الحفظ في قائمة المفضلة.",
   "wishlist.removedToast": "تمت الإزالة من قائمة المفضلة.",

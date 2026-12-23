@@ -5,7 +5,7 @@ export const instant = false;
 
 export const metadata: Metadata = {
   title: "My Orders",
-  description: "Search, filter, and track your sample FitWear order history.",
+  description: "Search, filter, and track your FitWear order history.",
 };
 
 export default function AccountOrdersPage() {

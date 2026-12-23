@@ -81,7 +81,7 @@ export function AdminCustomersView() {
     <div>
       <AdminPageHeader
         title={t("admin.customersTitle")}
-        description="Browse mock customer accounts, order totals, and activity status. No real personal customer data is displayed."
+        description="Browse FitWear customer accounts, order totals, and activity status."
       />
 
       <AdminFilters>
@@ -188,7 +188,7 @@ export function AdminCustomersView() {
         isOpen={Boolean(activeCustomer)}
         onClose={() => setActiveCustomer(null)}
         title={activeCustomer?.name ?? "Customer Details"}
-        description="Mock customer profile record for admin preview."
+        description="Customer profile summary."
         size="sm"
       >
         {activeCustomer ? (

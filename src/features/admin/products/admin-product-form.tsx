@@ -362,7 +362,7 @@ export function AdminProductForm({
             ? `${t("admin.productForm.editTitle")}: ${initialProduct?.name ?? ""}`
             : t("admin.productForm.createTitle")
         }
-        description="Configure product details, dynamic per-variant pricing & stock, discounts, and Cloudinary images."
+        description="Configure garment details, variant pricing & stock, seasonal discounts, and product imagery."
         actions={
           <Link
             href="/admin/products"
@@ -571,7 +571,7 @@ export function AdminProductForm({
       <section className="space-y-4 rounded-[var(--radius-md)] border border-border bg-surface p-5 shadow-editorial-xs">
         <div className="border-b border-border pb-2.5">
           <h3 className="text-sm font-semibold text-heading">
-            Product Images (Cloudinary)
+            Product Imagery
           </h3>
           <p className="mt-0.5 text-xs text-muted">
             Up to {PRODUCT_IMAGE_UPLOAD_LIMITS.maxFilesPerRequest} images per

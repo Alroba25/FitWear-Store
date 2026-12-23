@@ -62,7 +62,7 @@ export function ResetPasswordForm() {
         variant: "info",
         title: "Local Password Reset Simulation",
         message:
-          "Your new password format was validated locally. Because Backend APIs are not connected yet, no real account password was changed.",
+          "Your new password meets FitWear security standards. Direct password resets will be activated shortly.",
       });
       setPassword("");
       setConfirmPassword("");

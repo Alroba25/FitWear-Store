@@ -136,7 +136,7 @@ export function AdminSettingsView() {
           adminSettings: null,
           errorMessage: isApiError(error)
             ? error.message
-            : "Unable to load store settings from the Backend.",
+            : "Unable to load store settings right now.",
         });
       });
 
@@ -221,7 +221,7 @@ export function AdminSettingsView() {
       setLoadState({ token: refreshToken, adminSettings: updated, errorMessage: null });
       applyStoreSettingsSnapshot(updated);
       clearLogoPreview();
-      toast.success("Website logo uploaded to Cloudinary and applied globally.", {
+      toast.success("Website logo updated and applied across FitWear.", {
         title: "Global Logo Updated",
         category: "adminActions",
         dedupeKey: "settings-logo-uploaded",
@@ -273,8 +273,8 @@ export function AdminSettingsView() {
       applyStoreSettingsSnapshot(updated);
       toast.success(
         nextLang === "ar"
-          ? "تم حفظ العربية كلغة افتراضية للمتجر في قاعدة البيانات."
-          : "Store default language saved as English in MongoDB.",
+          ? "تم حفظ العربية كلغة افتراضية لمتجر FitWear."
+          : "Store default language saved as English.",
         {
           title: "Store Default Saved",
           category: "adminActions",
@@ -300,7 +300,7 @@ export function AdminSettingsView() {
       });
       setLoadState({ token: refreshToken, adminSettings: updated, errorMessage: null });
       applyStoreSettingsSnapshot(updated);
-      toast.success(`Store default theme saved as ${nextTheme} in MongoDB.`, {
+      toast.success(`Store default theme saved as ${nextTheme}.`, {
         title: "Store Default Saved",
         category: "adminActions",
         dedupeKey: `settings-store-theme-${nextTheme}`,
@@ -385,8 +385,8 @@ export function AdminSettingsView() {
     <div className="space-y-6">
       <AdminPageHeader
         title={t("settings.title")}
-        description="Manage MongoDB-persisted global store defaults, Cloudinary brand logo, and your personal browser overrides."
-        badge="MongoDB + Cloudinary"
+        description={t("settings.description")}
+        badge={t("settings.localScopeBadge")}
         actions={
           <Button
             type="button"
@@ -443,8 +443,7 @@ export function AdminSettingsView() {
                 {t("settings.logo.title")}
               </h3>
               <p className="mt-1 text-xs leading-relaxed text-muted">
-                Upload a PNG, WebP, JPEG, or SVG logo (max 2 MB, 40–1600px).
-                Stored on Cloudinary and applied globally for all visitors.
+                {t("settings.logo.subtitle")}
               </p>
             </div>
             <Badge
@@ -452,7 +451,7 @@ export function AdminSettingsView() {
               size="sm"
             >
               {adminSettings.logoUrl
-                ? "Global Cloudinary Logo Active"
+                ? t("settings.logo.customActive")
                 : t("settings.logo.defaultActive")}
             </Badge>
           </div>
@@ -565,8 +564,7 @@ export function AdminSettingsView() {
                   Store Default Language (Global)
                 </h3>
                 <p className="mt-1 text-xs leading-relaxed text-muted">
-                  Persisted in MongoDB. New visitors automatically receive this
-                  language until they choose a personal preference.
+                  {t("settings.language.subtitle")}
                 </p>
               </div>
               <Badge variant="gold" size="sm">
@@ -689,8 +687,7 @@ export function AdminSettingsView() {
                   Store Default Theme (Global)
                 </h3>
                 <p className="mt-1 text-xs leading-relaxed text-muted">
-                  Persisted in MongoDB for new visitors. Individual visitors can
-                  override their theme locally in their browser.
+                  {t("settings.theme.subtitle")}
                 </p>
               </div>
               <Badge variant="gold" size="sm">
@@ -844,7 +841,7 @@ export function AdminSettingsView() {
               </p>
             </div>
             <Badge variant="gold" size="sm">
-              Saved in MongoDB
+              {t("settings.localScopeBadge")}
             </Badge>
           </div>
 
@@ -892,9 +889,7 @@ export function AdminSettingsView() {
           </div>
 
           <p className="rounded-[var(--radius-sm)] border border-border bg-surface-subtle/60 px-3.5 py-2.5 text-xs text-muted">
-            These preferences are persisted in MongoDB and control in-app Toast
-            categories. Email, SMS, and web-push delivery require external
-            providers not yet configured.
+            {t("settings.notifications.backendNote")}
           </p>
         </Card>
       ) : null}

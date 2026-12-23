@@ -101,7 +101,7 @@ export function AdminOrdersView() {
           pagination: { total: 0, page: 1, limit: PAGE_SIZE, totalPages: 1 },
           error: isApiError(error)
             ? error.message
-            : "Unable to load orders from the Backend.",
+            : "Unable to load store orders right now.",
         });
       });
 

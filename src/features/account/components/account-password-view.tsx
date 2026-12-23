@@ -69,7 +69,7 @@ export function AccountPasswordView() {
         variant: "info",
         title: "Frontend Password Simulation",
         message:
-          "Your password fields were validated locally. No real password was changed or stored — live password updates will connect with Backend APIs.",
+          "Your password meets FitWear security requirements. Direct password updates are currently handled through FitWear Customer Care.",
       });
       setCurrentPassword("");
       setNewPassword("");

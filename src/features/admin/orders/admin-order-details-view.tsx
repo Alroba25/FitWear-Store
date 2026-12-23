@@ -39,7 +39,7 @@ const ACTION_META: Record<
   approve: {
     label: "Approve Order",
     description:
-      "Approving this order will atomically deduct variant stock in the Backend database.",
+      "Approving this order will reserve and deduct item stock from store inventory.",
   },
   reject: {
     label: "Reject Order",
@@ -63,7 +63,7 @@ const ACTION_META: Record<
   cancel: {
     label: "Cancel Order",
     description:
-      "Cancel this order. If the order was already approved, the Backend will atomically restore deducted inventory.",
+      "Cancel this order. If already approved, reserved item stock will be automatically returned to inventory.",
     optionalReason: true,
     destructive: true,
   },

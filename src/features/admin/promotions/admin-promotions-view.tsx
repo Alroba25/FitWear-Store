@@ -137,7 +137,7 @@ export function AdminPromotionsView() {
     <div>
       <AdminPageHeader
         title={t("admin.promotionsTitle")}
-        description="Manage demo promotional codes. This admin module is separate from storefront Cart calculations until Backend integration."
+        description="Manage FitWear seasonal promotional codes and discount campaigns."
         actions={
           <Button variant="primary" size="sm" onClick={openCreate}>
             + Create Promotion
@@ -310,7 +310,7 @@ export function AdminPromotionsView() {
         title="Delete Promotion"
         description={
           deleteTarget
-            ? `Remove promotion code "${deleteTarget.code}" from local admin demo records?`
+            ? `Remove promotion code "${deleteTarget.code}" from active campaigns?`
             : ""
         }
         confirmLabel="Delete Promotion"

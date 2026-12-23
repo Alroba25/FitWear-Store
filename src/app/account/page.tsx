@@ -6,7 +6,7 @@ export const instant = false;
 export const metadata: Metadata = {
   title: "Account Overview",
   description:
-    "View your FitWear demo account overview, recent sample orders, saved wishlist, and default address.",
+    "View your FitWear account overview, recent orders, saved wishlist, and delivery addresses.",
 };
 
 export default function AccountOverviewPage() {

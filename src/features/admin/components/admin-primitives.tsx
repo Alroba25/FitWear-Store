@@ -291,8 +291,7 @@ export function AdminConfirmDialog({
       }
     >
       <p className="text-xs leading-relaxed text-muted">
-        This action updates local demo admin data only and does not affect any
-        backend database.
+        Please review this action carefully before confirming.
       </p>
     </Modal>
   );

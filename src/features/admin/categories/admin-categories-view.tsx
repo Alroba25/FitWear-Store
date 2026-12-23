@@ -90,7 +90,7 @@ export function AdminCategoriesView() {
           categories: [],
           error: isApiError(error)
             ? error.message
-            : "Unable to load categories from the Backend.",
+            : "Unable to load store categories right now.",
         });
       });
 
@@ -303,7 +303,7 @@ export function AdminCategoriesView() {
     <div>
       <AdminPageHeader
         title={t("admin.categoriesTitle")}
-        description="Manage live store departments and subcategories. Slugs are generated automatically by the Backend."
+        description="Manage store departments and subcategories. URL slugs are generated automatically."
         actions={
           <Button variant="primary" size="sm" onClick={openCreate}>
             {t("admin.categories.addBtn")}

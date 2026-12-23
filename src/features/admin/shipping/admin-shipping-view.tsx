@@ -73,7 +73,7 @@ export function AdminShippingView() {
           zones: [],
           error: isApiError(error)
             ? error.message
-            : "Unable to load shipping zones from the Backend.",
+            : "Unable to load shipping zones right now.",
         });
       });
 

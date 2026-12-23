@@ -101,7 +101,7 @@ export function AdminDashboardView() {
           dataset: null,
           errorMessage: isApiError(error)
             ? error.message
-            : "Unable to load store analytics from the Backend.",
+            : "Unable to load store analytics right now.",
         });
       });
 
@@ -190,7 +190,7 @@ export function AdminDashboardView() {
           title="Unable to Load Dashboard Data"
           description={
             errorMessage ??
-            "Could not load live metrics from the FitWear Backend."
+            "Could not load store metrics right now."
           }
           onRetry={handleRefresh}
           retryLabel="Retry Loading"
@@ -595,18 +595,17 @@ export function AdminDashboardView() {
                 Unavailable Business Analytics
               </h3>
               <p className="mt-0.5 text-[11px] text-muted">
-                Requires dedicated Backend analytics &amp; telemetry APIs
+                Additional storefront insights coming soon
               </p>
             </div>
             <Badge variant="outline" size="sm">
-              Not Connected
+              Planned
             </Badge>
           </div>
 
           <p className="mt-3 text-xs leading-relaxed text-muted">
-            To keep dashboard reporting accurate, the following metrics are not
-            fabricated and remain unavailable until dedicated Backend endpoints
-            are added:
+            To keep FitWear reporting strictly accurate, the following extended
+            metrics will appear here once activated:
           </p>
 
           <ul className="mt-3 grid grid-cols-1 gap-2 sm:grid-cols-2">

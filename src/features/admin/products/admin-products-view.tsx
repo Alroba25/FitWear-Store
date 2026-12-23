@@ -125,7 +125,7 @@ export function AdminProductsView() {
           pagination: { total: 0, page: 1, limit: PAGE_SIZE, totalPages: 1 },
           error: isApiError(error)
             ? error.message
-            : "Unable to load products from the Backend.",
+            : "Unable to load store products right now.",
         });
       });
 
@@ -222,7 +222,7 @@ export function AdminProductsView() {
     <div>
       <AdminPageHeader
         title={t("admin.productsTitle")}
-        description="Manage live FitWear catalog products, variants, server-calculated pricing, and Cloudinary imagery."
+        description="Manage FitWear catalog products, variants, pricing, and collection imagery."
         actions={
           <Link
             href="/admin/products/new"

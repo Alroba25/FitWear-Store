@@ -50,7 +50,7 @@ export function ForgotPasswordForm() {
 
         <div>
           <h1 className="font-display text-3xl font-medium tracking-tight text-heading">
-            Reset Request Simulated
+            Password Recovery
           </h1>
           <p className="mt-3 text-sm leading-relaxed text-muted">
             We received your password reset request for{" "}
@@ -66,7 +66,8 @@ export function ForgotPasswordForm() {
         </div>
 
         <div className="rounded-[var(--radius-md)] border border-border bg-background p-4 text-xs leading-relaxed text-muted">
-          Once Backend integration is enabled, a secure time-limited reset link
+          Password reset emails are currently being activated. For immediate
+          assistance with your FitWear account, please reach out to Customer Care.
           will be delivered to your inbox.
         </div>
 

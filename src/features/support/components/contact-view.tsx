@@ -103,10 +103,10 @@ export function ContactView() {
               Direct Messaging Availability
             </h2>
             <p className="mt-2 text-sm leading-relaxed text-muted">
-              Online contact form submission and direct email/phone concierge
-              channels are currently awaiting Backend and business contact
-              configuration. We do not display unverified phone numbers or
-              placeholder email addresses.
+              Direct concierge messaging is being finalized for the current
+              season. In the meantime, you can track orders, review Egypt
+              delivery rates, and find instant answers in our Help &amp; FAQ
+              below.
             </p>
           </Card>
 
@@ -183,7 +183,7 @@ export function ContactView() {
                 </h2>
               </div>
               <Badge variant="gold" size="sm">
-                Backend Pending
+                Concierge
               </Badge>
             </div>
 
@@ -193,13 +193,12 @@ export function ContactView() {
                 className="mb-6 rounded-[var(--radius-md)] border border-brand-gold/45 bg-warning-bg px-4 py-3.5 text-xs leading-relaxed text-heading"
               >
                 <p className="font-semibold text-heading">
-                  Online message submission is not yet connected
+                  Direct messaging is temporarily unavailable
                 </p>
                 <p className="mt-1 text-muted">
-                  Your inquiry passed form validation, but no Backend messaging
-                  endpoint is currently enabled—so no message was transmitted.
-                  Once the support API is connected, submissions will be
-                  delivered directly to our team.
+                  Thank you for reaching out to FitWear. Our online inquiry
+                  desk is currently being finalized—please check back shortly
+                  or explore our FAQ and Shipping pages for immediate help.
                 </p>
               </div>
             ) : null}
@@ -305,7 +304,7 @@ export function ContactView() {
 
               <div className="flex flex-wrap items-center justify-between gap-3 pt-2">
                 <p className="text-xs text-muted">
-                  Form validation is active; live submission awaits Backend API
+                  FitWear Customer Care — Egypt
                   support.
                 </p>
                 <Button

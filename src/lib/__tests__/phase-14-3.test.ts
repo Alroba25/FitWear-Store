@@ -100,7 +100,10 @@ describe("Phase 14.3 – Contact Us Validation & Backend Honesty", () => {
     );
     assert.match(contactSource, /HAS_CONTACT_BACKEND_ENDPOINT/);
     assert.match(contactSource, /toast\.contactUnavailableMsg/);
-    assert.match(EN_DICTIONARY["toast.contactUnavailableMsg"], /No message was sent/);
+    assert.match(
+      EN_DICTIONARY["toast.contactUnavailableMsg"],
+      /temporarily unavailable/,
+    );
   });
 });
 

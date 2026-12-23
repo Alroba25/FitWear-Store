@@ -54,8 +54,7 @@ export function OrderTrackingTimeline({
           {statusNote}
         </p>
         <p className="mt-2 text-[11px] text-muted">
-          Mock tracking status for frontend demonstration — no live courier is
-          connected.
+          Order progress overview for your FitWear shipment.
         </p>
       </div>
     );
@@ -70,7 +69,7 @@ export function OrderTrackingTimeline({
           Order Tracking Timeline
         </h2>
         <span className="text-[11px] text-subtle">
-          Mock tracking preview
+          Shipment status
         </span>
       </div>
 

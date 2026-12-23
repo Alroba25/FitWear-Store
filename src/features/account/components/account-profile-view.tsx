@@ -30,8 +30,8 @@ export function AccountProfileView() {
         <div className="mt-6 space-y-5">
           <AuthFormMessage
             variant="info"
-            title="Profile editing is not yet available"
-            message="The FitWear Backend does not currently expose a remote profile update endpoint. Your profile is displayed read-only from your authenticated session until that endpoint is added."
+            title="Profile managed by FitWear Concierge"
+            message="Your account details are displayed from your FitWear profile. To request an update to your personal information, please reach out to FitWear Customer Care."
           />
 
           <dl className="grid grid-cols-1 gap-5 sm:grid-cols-2">
